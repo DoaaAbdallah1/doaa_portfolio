@@ -29,17 +29,22 @@ class NavDrawer extends StatelessWidget {
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 20),
-                  decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Colors.white12))),
+                  decoration: const BoxDecoration(
+                      border:
+                          Border(bottom: BorderSide(color: Colors.white12))),
                   child: Row(children: [
                     Text('0${i + 1}', style: AppType.mono(12, AppColors.coral)),
                     const SizedBox(width: 18),
                     Text(navItems[i],
-                        style: navItems[i] == active ? AppType.serif(36) : AppType.display(30, Colors.white)),
+                        style: navItems[i] == active
+                            ? AppType.serif(36)
+                            : AppType.display(30, Colors.white)),
                   ]),
                 ),
               ),
             const SizedBox(height: 40),
-            Text(PortfolioData.profile.email, style: AppType.mono(12, Colors.white54)),
+            Text(PortfolioData.profile.email,
+                style: AppType.mono(12, Colors.white54)),
           ]),
         ),
       );

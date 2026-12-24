@@ -8,9 +8,20 @@ class InfiniteMarqueeRibbon extends StatefulWidget {
   State<InfiniteMarqueeRibbon> createState() => _State();
 }
 
-class _State extends State<InfiniteMarqueeRibbon> with SingleTickerProviderStateMixin {
-  late final c = AnimationController(vsync: this, duration: const Duration(seconds: 40))..repeat();
-  static const words = ['FLUTTER', 'DART', 'CLEAN ARCHITECTURE', 'SOLID', 'MVVM', 'UI/UX', 'CROSS-PLATFORM'];
+class _State extends State<InfiniteMarqueeRibbon>
+    with SingleTickerProviderStateMixin {
+  late final c =
+      AnimationController(vsync: this, duration: const Duration(seconds: 40))
+        ..repeat();
+  static const words = [
+    'FLUTTER',
+    'DART',
+    'CLEAN ARCHITECTURE',
+    'SOLID',
+    'MVVM',
+    'UI/UX',
+    'CROSS-PLATFORM'
+  ];
 
   @override
   void dispose() {
@@ -45,10 +56,17 @@ class _State extends State<InfiniteMarqueeRibbon> with SingleTickerProviderState
           alignment: Alignment.centerLeft,
           child: AnimatedBuilder(
             animation: c,
-            builder: (_, child) => FractionalTranslation(translation: Offset(-.5 * c.value, 0), child: child),
-            child: RepaintBoundary(child: Row(mainAxisSize: MainAxisSize.min, children: [
+            builder: (_, child) => FractionalTranslation(
+                translation: Offset(-.5 * c.value, 0), child: child),
+            child: RepaintBoundary(
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
               for (var copy = 0; copy < 2; copy++)
-                for (var i = 0; i < words.length; i++) ...[word(i, size), Text('✦', style: TextStyle(fontSize: size * .7, color: AppColors.coral))],
+                for (var i = 0; i < words.length; i++) ...[
+                  word(i, size),
+                  Text('✦',
+                      style: TextStyle(
+                          fontSize: size * .7, color: AppColors.coral))
+                ],
             ])),
           ),
         ),

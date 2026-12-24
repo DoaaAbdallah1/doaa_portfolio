@@ -12,7 +12,9 @@ class HeroLogo extends StatelessWidget {
         width: diameter,
         height: diameter,
         decoration: BoxDecoration(
-            shape: BoxShape.circle, color: color, border: border == null ? null : Border.all(color: border)),
+            shape: BoxShape.circle,
+            color: color,
+            border: border == null ? null : Border.all(color: border)),
       );
 
   @override
@@ -24,9 +26,15 @@ class HeroLogo extends StatelessWidget {
             circle(size * .78, Colors.white, border: AppColors.line),
             RepaintBoundary(child: FlutterLogo(size: size * .46))
                 .animate(onPlay: (c) => c.repeat(reverse: true))
-                .moveY(begin: -size * .03, end: size * .03, duration: 2600.ms, curve: Curves.easeInOut),
-            Align(alignment: const Alignment(-.75, -.75),
-                child: CircleAvatar(radius: size * .045, backgroundColor: AppColors.coral)),
+                .moveY(
+                    begin: -size * .03,
+                    end: size * .03,
+                    duration: 2600.ms,
+                    curve: Curves.easeInOut),
+            Align(
+                alignment: const Alignment(-.75, -.75),
+                child: CircleAvatar(
+                    radius: size * .045, backgroundColor: AppColors.coral)),
           ]),
         ),
       );
@@ -37,17 +45,22 @@ class HeroBadge extends StatelessWidget {
   const HeroBadge({super.key, required this.onTap});
   final VoidCallback onTap;
   @override
-  Widget build(BuildContext context) => OffscreenPause(child: SizedBox(
+  Widget build(BuildContext context) => OffscreenPause(
+          child: SizedBox(
         width: 130,
         height: 130,
         child: Stack(alignment: Alignment.center, children: [
-          const RepaintBoundary(child: CustomPaint(size: Size(130, 130), painter: _RingText()))
+          const RepaintBoundary(
+                  child:
+                      CustomPaint(size: Size(130, 130), painter: _RingText()))
               .animate(onPlay: (c) => c.repeat())
               .rotate(duration: 14.seconds),
           IconButton.filled(
             tooltip: 'View my work',
             onPressed: onTap,
-            style: IconButton.styleFrom(backgroundColor: AppColors.coral, fixedSize: const Size(58, 58)),
+            style: IconButton.styleFrom(
+                backgroundColor: AppColors.coral,
+                fixedSize: const Size(58, 58)),
             icon: const Icon(Icons.arrow_downward, color: Colors.white),
           ),
         ]),

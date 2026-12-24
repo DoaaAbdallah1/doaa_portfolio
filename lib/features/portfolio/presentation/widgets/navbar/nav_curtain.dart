@@ -21,8 +21,14 @@ class NavCurtain extends StatelessWidget {
             child: ColoredBox(
               color: AppColors.dark,
               child: Center(
-                child: Text.rich(TextSpan(text: '✦  ', style: const TextStyle(color: AppColors.coral, fontSize: 28),
-                    children: [TextSpan(text: label, style: AppType.serif(context.sp(88)))])),
+                child: Text.rich(TextSpan(
+                    text: '✦  ',
+                    style:
+                        const TextStyle(color: AppColors.coral, fontSize: 28),
+                    children: [
+                      TextSpan(
+                          text: label, style: AppType.serif(context.sp(88)))
+                    ])),
               ),
             ),
           );

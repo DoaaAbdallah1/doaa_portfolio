@@ -1,2 +1,4 @@
 import 'package:url_launcher/url_launcher.dart';
-Future<void> openLink(String url) => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+
+Future<void> openLink(String url) =>
+    launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);

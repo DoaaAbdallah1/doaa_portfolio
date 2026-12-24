@@ -12,8 +12,15 @@ class InteractiveTechRow extends StatefulWidget {
 }
 
 class _State extends State<InteractiveTechRow> {
-  static const icons = [Icons.code_rounded, Icons.account_tree_rounded, Icons.sync_alt_rounded, Icons.cloud_rounded,
-    Icons.storage_rounded, Icons.auto_awesome_rounded, Icons.construction_rounded];
+  static const icons = [
+    Icons.code_rounded,
+    Icons.account_tree_rounded,
+    Icons.sync_alt_rounded,
+    Icons.cloud_rounded,
+    Icons.storage_rounded,
+    Icons.auto_awesome_rounded,
+    Icons.construction_rounded
+  ];
   bool hover = false;
 
   @override
@@ -30,15 +37,20 @@ class _State extends State<InteractiveTechRow> {
             borderRadius: BorderRadius.circular(28),
             border: Border.all(color: hover ? AppColors.coral : AppColors.line),
           ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: hover ? AppColors.coral : AppColors.dark, borderRadius: BorderRadius.circular(16)),
-                child: Icon(icons[widget.index % icons.length], color: Colors.white),
+                decoration: BoxDecoration(
+                    color: hover ? AppColors.coral : AppColors.dark,
+                    borderRadius: BorderRadius.circular(16)),
+                child: Icon(icons[widget.index % icons.length],
+                    color: Colors.white),
               ),
               const Spacer(),
-              Text('0${widget.index + 1}', style: AppType.display(44, AppColors.line)),
+              Text('0${widget.index + 1}',
+                  style: AppType.display(44, AppColors.line)),
             ]),
             const SizedBox(height: 24),
             Text(widget.skill.title, style: AppType.display(22)),
@@ -46,7 +58,8 @@ class _State extends State<InteractiveTechRow> {
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final s in widget.skill.skills)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   decoration: BoxDecoration(
                       color: AppColors.canvas,
                       borderRadius: BorderRadius.circular(30),

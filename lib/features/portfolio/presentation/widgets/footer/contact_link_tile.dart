@@ -61,7 +61,9 @@ class _State extends State<ContactLinkTile> {
           const SizedBox(height: 28),
           Text(label, style: AppType.display(28, ink)),
           const SizedBox(height: 4),
-          Text(caption, style: AppType.body(14, hover ? AppColors.slate : Colors.white60)),
+          Text(caption,
+              style:
+                  AppType.body(14, hover ? AppColors.slate : Colors.white60)),
         ]),
       ),
     );

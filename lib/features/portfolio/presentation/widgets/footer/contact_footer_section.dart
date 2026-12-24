@@ -12,7 +12,8 @@ class ContactFooterSection extends StatelessWidget {
         tag: '04 // CONTACT',
         title: 'Let’s build something',
         accent: 'great.',
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child:
+            Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Reveal(
             order: 2,
             child: Container(
@@ -20,7 +21,8 @@ class ContactFooterSection extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(32),
                 gradient: const LinearGradient(
-                    begin: Alignment.topLeft, end: Alignment.bottomRight,
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
                     colors: [AppColors.coral, Color(0xFF9E2A14)]),
               ),
               child: Wrap(
@@ -31,7 +33,8 @@ class ContactFooterSection extends StatelessWidget {
                 children: [
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 520),
-                    child: Text('Have an app idea or an open role? Tell me about it.',
+                    child: Text(
+                        'Have an app idea or an open role? Tell me about it.',
                         style: AppType.display(context.sp(34), Colors.white)),
                   ),
                   const CopyableEmailButton(),
@@ -44,7 +47,8 @@ class ContactFooterSection extends StatelessWidget {
           const SizedBox(height: 72),
           const Divider(color: Colors.white24),
           const SizedBox(height: 20),
-          Text('${PortfolioData.profile.name}  •  ${PortfolioData.profile.location}',
+          Text(
+              '${PortfolioData.profile.name}  •  ${PortfolioData.profile.location}',
               style: AppType.mono(12, Colors.white54)),
         ]),
       );
